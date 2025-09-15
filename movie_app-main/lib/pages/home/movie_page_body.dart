@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:movie_app/controllers/popular_product_controller.dart';
+import 'package:movie_app/controllers/movie_controller.dart';
 import 'package:movie_app/models/movies.dart';
 import 'package:movie_app/routes/route_helper.dart';
 import 'package:movie_app/utils/app_constants.dart';
@@ -13,14 +13,14 @@ import 'package:movie_app/widgets/big_text.dart';
 import 'package:movie_app/widgets/small_text.dart';
 import 'package:shimmer/shimmer.dart';
 
-class FoodPageBody extends StatefulWidget {
-  const FoodPageBody({super.key});
+class MoviePageBody extends StatefulWidget {
+  const MoviePageBody({super.key});
 
   @override
-  State<FoodPageBody> createState() => _FoodPageBodyState();
+  State<MoviePageBody> createState() => _MoviePageBodyState();
 }
 
-class _FoodPageBodyState extends State<FoodPageBody> {
+class _MoviePageBodyState extends State<MoviePageBody> {
   PageController pageController =
       PageController(viewportFraction: 0.85 * Dimensions.hpx);
   late int itemLenght;
@@ -80,9 +80,9 @@ class _FoodPageBodyState extends State<FoodPageBody> {
     return Column(
       children: [
         //Slider section
-        GetBuilder<PopularProductController>(builder: (popularProduct) {
-          itemLenght = popularProduct.popularProductList.movies!.length;
-          return popularProduct.popularProductList.movies!.isEmpty
+        GetBuilder<MovieController>(builder: (movieController) {
+          itemLenght = movieController.movieList.movies!.length;
+          return movieController.movieList.movies!.isEmpty
               ? SizedBox(
                   height: 300 * Dimensions.hpx,
                   child: PageView.builder(
@@ -97,16 +97,16 @@ class _FoodPageBodyState extends State<FoodPageBody> {
                   height: 300 * Dimensions.hpx,
                   child: PageView.builder(
                     controller: pageController,
-                    itemCount: popularProduct.popularProductList.movies!.length,
+                    itemCount: movieController.movieList.movies!.length,
                     itemBuilder: (context, position) {
                       return GestureDetector(
                           onTap: () {
-                            Get.toNamed(RouteHelper.getPopularFood(position));
+                            Get.toNamed(RouteHelper.getMovieDetail(position));
                           },
                           child: _buildPageItem(
                               position,
-                              popularProduct
-                                  .popularProductList.movies![position]));
+                              movieController
+                                  .movieList.movies![position]));
                     },
                   ),
                 );
@@ -127,7 +127,7 @@ class _FoodPageBodyState extends State<FoodPageBody> {
             ),
             Container(
               margin: EdgeInsets.only(bottom: 2 * Dimensions.hpx),
-              child: SmallText(text: 'Food Pairing'),
+              child: SmallText(text: ''),
             )
           ]),
         ),
@@ -135,7 +135,7 @@ class _FoodPageBodyState extends State<FoodPageBody> {
           height: 15 * Dimensions.hpx,
         ),
         //popular list
-        GetBuilder<PopularProductController>(builder: (popular) {
+        GetBuilder<MovieController>(builder: (popular) {
           return Container(
             height: 150 * Dimensions.hpx,
             margin: EdgeInsets.only(
@@ -143,7 +143,7 @@ class _FoodPageBodyState extends State<FoodPageBody> {
             decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(10 * Dimensions.hpx),
                 color: Colors.white),
-            child: popular.popularProductList.movies!.isEmpty
+            child: popular.movieList.movies!.isEmpty
                 ? ListView.builder(
                     scrollDirection: Axis.horizontal,
                     itemCount: 5,
@@ -157,14 +157,14 @@ class _FoodPageBodyState extends State<FoodPageBody> {
                     })
                 : ListView.builder(
                     scrollDirection: Axis.horizontal,
-                    itemCount: popular.popularProductList.movies!.length,
+                    itemCount: popular.movieList.movies!.length,
                     itemBuilder: (context, index) {
                       return GestureDetector(
                         onTap: () {
-                          Get.toNamed(RouteHelper.getPopularFood(index));
+                          Get.toNamed(RouteHelper.getMovieDetail(index));
                         },
                         child: _popularListItem(
-                            popular.popularProductList.movies![index]),
+                            popular.movieList.movies![index]),
                       );
                     }),
           );
@@ -188,12 +188,12 @@ class _FoodPageBodyState extends State<FoodPageBody> {
             ),
             Container(
               margin: EdgeInsets.only(bottom: 2 * Dimensions.hpx),
-              child: SmallText(text: 'Food Pairing'),
+              child: SmallText(text: ''),
             )
           ]),
         ),
         // grid items
-        GetBuilder<PopularProductController>(builder: (popular) {
+        GetBuilder<MovieController>(builder: (popular) {
           return Container(
             margin: EdgeInsets.only(
                 left: 20 * Dimensions.hpx, right: 20 * Dimensions.hpx),
@@ -203,7 +203,7 @@ class _FoodPageBodyState extends State<FoodPageBody> {
               crossAxisCount: 2,
               crossAxisSpacing: 10 * Dimensions.hpx,
               mainAxisSpacing: 10 * Dimensions.hpx,
-              children: popular.popularProductList.movies!.isEmpty
+              children: popular.movieList.movies!.isEmpty
                   ? List.generate(
                       20,
                       (index) => Shimmer.fromColors(
@@ -214,13 +214,13 @@ class _FoodPageBodyState extends State<FoodPageBody> {
                             child: _emptyGridItem(),
                           ))
                   : List.generate(
-                      popular.popularProductList.movies!.length,
+                      popular.movieList.movies!.length,
                       (index) => GestureDetector(
                             onTap: () {
-                              Get.toNamed(RouteHelper.getPopularFood(index));
+                              Get.toNamed(RouteHelper.getMovieDetail(index));
                             },
                             child: _gridItem(
-                                popular.popularProductList.movies![index]),
+                                popular.movieList.movies![index]),
                           )),
             ),
           );

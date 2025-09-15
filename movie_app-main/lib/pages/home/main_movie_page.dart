@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:movie_app/pages/home/food_page_body.dart';
+import 'package:movie_app/pages/home/movie_page_body.dart';
 import 'package:movie_app/utils/colors.dart';
 import 'package:movie_app/utils/dimensions.dart';
 import 'package:movie_app/widgets/big_text.dart';
 import 'package:movie_app/widgets/small_text.dart';
 
-class MainFoodPage extends StatefulWidget {
-  const MainFoodPage({super.key});
+class MainMoviePage extends StatefulWidget {
+  const MainMoviePage({super.key});
 
   @override
-  State<MainFoodPage> createState() => _MainFoodPageState();
+  State<MainMoviePage> createState() => _MainMoviePageState();
 }
 
-class _MainFoodPageState extends State<MainFoodPage> {
+class _MainMoviePageState extends State<MainMoviePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -27,24 +27,9 @@ class _MainFoodPageState extends State<MainFoodPage> {
               bottom: 15 * Dimensions.hpx),
           child:
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Column(
-              children: [
-                BigText(
-                  text: "Nigeria",
-                  color: AppColors.mainColor,
-                  size: 20 * Dimensions.hpx,
-                ),
-                Row(
-                  children: [
-                    SmallText(text: 'Lagos', color: Colors.black54),
-                    Icon(Icons.arrow_drop_down, size: 20 * Dimensions.hpx)
-                  ],
-                )
-              ],
-            ),
             Center(
                 child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 BigText(
@@ -81,7 +66,7 @@ class _MainFoodPageState extends State<MainFoodPage> {
           ]),
         ),
         //showing the body
-        const Expanded(child: SingleChildScrollView(child: FoodPageBody())),
+        const Expanded(child: SingleChildScrollView(child: MoviePageBody())),
       ],
     ));
   }

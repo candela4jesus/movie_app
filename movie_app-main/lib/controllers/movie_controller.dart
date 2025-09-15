@@ -1,43 +1,43 @@
 import 'dart:async';
 
 import 'package:get/get.dart';
-import 'package:movie_app/data/repository/popular_product_repo.dart';
+import 'package:movie_app/data/repository/movie_repo.dart';
 import 'package:movie_app/models/movies.dart';
 
-class PopularProductController extends GetxController {
-  final PopularProductRepo popularProductRepo;
+class MovieController extends GetxController {
+  final MovieRepo movieRepo;
   var isLoading = false.obs;
   var isError = false.obs;
   Timer? _retryTimer;
 
-  PopularProductController({required this.popularProductRepo});
+  MovieController({required this.movieRepo});
 
-  MovieList _popularProductList = MovieList(movies: []);
-  MovieList get popularProductList => _popularProductList;
+  MovieList _movieList = MovieList(movies: []);
+  MovieList get movieList => _movieList;
 
   @override
   void onInit() {
     super.onInit();
-    getPopularProductList();
+    getMovieList();
   }
 
-  Future<void> getPopularProductList() async {
+  Future<void> getMovieList() async {
     try {
       // Replace with your API request logic
-      Response response = await popularProductRepo.getPopularProductList();
+      Response response = await movieRepo.getMovieList();
 
       if (response.statusCode != 200) {
         // Handle error, and set up a retry
         isError(true);
-        _popularProductList = MovieList(movies: []);
+        _movieList = MovieList(movies: []);
         update();
-        print('getPopularProductList failed');
+        print('getMovieList failed');
         _scheduleRetry();
       } else {
-        print('getPopularProductList SUCCESS');
-        // _popularProductList = MovieList(movies: []);
-        _popularProductList = MovieList.fromJson(response.body);
-        //print(_popularProductList.totalMovie.toString());
+        print('getMovieList SUCCESS');
+        // _movieList = MovieList(movies: []);
+        _movieList = MovieList.fromJson(response.body);
+        //print(_movieList.totalMovie.toString());
         update();
       }
     } catch (e) {
@@ -51,7 +51,7 @@ class PopularProductController extends GetxController {
   void _scheduleRetry() {
     _retryTimer?.cancel(); // Cancel any existing timer
     _retryTimer = Timer(const Duration(seconds: 5), () {
-      getPopularProductList();
+      getMovieList();
     });
   }
 

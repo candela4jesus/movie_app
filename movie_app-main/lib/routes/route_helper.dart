@@ -1,21 +1,21 @@
 import 'package:get/get.dart';
 import 'package:movie_app/pages/food/recommended_food_details.dart';
-import 'package:movie_app/pages/home/main_food_page.dart';
+import 'package:movie_app/pages/home/main_movie_page.dart';
 
 class RouteHelper {
   static const String initial = "/";
-  static const String popularFood = "/popular-food";
+  static const String movieDetail = "/movie-detail";
 
   static String getInitial() => '$initial';
-  static String getPopularFood(int pageId) => '$popularFood?pageId=$pageId';
+  static String getMovieDetail(int pageId) => '$movieDetail?pageId=$pageId';
 
   static List<GetPage> routes = [
     GetPage(
       name: initial,
-      page: () => const MainFoodPage(),
+      page: () => const MainMoviePage(),
     ),
     GetPage(
-        name: popularFood,
+        name: movieDetail,
         page: () {
           var pageId = Get.parameters['pageId'];
           return RecomendedFoodDetail(
